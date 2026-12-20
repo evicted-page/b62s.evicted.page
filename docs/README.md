@@ -1,0 +1,18 @@
+# b62s
+
+One page that names base 62 with the alphabet `0-9A-Za-z`: **b62s**, for base62sortable.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `public/index.html` | the page, styles inline |
+| `public/fredoka.woff2` | Fredoka variable font (weights 300 to 700), served from here so no font host is contacted |
+| `public/_headers` | response headers for Cloudflare Pages |
+| `docs/fredoka-OFL.txt` | the font's license |
+
+## Deploy
+
+Cloudflare Pages project `b62s-evicted-page`, connected to this repository. No build command, output directory `public`. Every push to `main` deploys.
+
+Visits are counted by GoatCounter (`b62s.goatcounter.com`).

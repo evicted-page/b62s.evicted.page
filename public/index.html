@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>b62s: giving 0-9A-Za-z base 62 a name</title>
+<meta name=description content="b62s means base62sortable: base 62 with the alphabet 0-9A-Za-z, which sorts as text in the same order as the numbers it holds.">
+<meta property=og:title content="b62s: giving 0-9A-Za-z base 62 a name">
+<meta property=og:description content="base62sortable: base 62 that sorts as text in the same order as the numbers it holds.">
+<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9'/%3E%3Cpath d='M9 12h14M9 20h9' stroke='%23e6e6e6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel=preload href=fredoka.woff2 as=font type=font/woff2 crossorigin>
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e6e6;color:#000;font:500 clamp(1.05rem,.9rem + .6vw,1.3rem)/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:46rem;margin:auto;padding:clamp(3rem,10vw,7rem) 1.4rem 6rem}
+h1{margin:0;font-size:clamp(2.5rem,1.2rem + 6.4vw,5rem);font-weight:700;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:4.5rem 0 0;font-size:clamp(1.8rem,1.2rem + 2.6vw,2.7rem);font-weight:700;line-height:1.1;text-wrap:balance}
+h3{margin:3rem 0 0;font-size:1.35em;font-weight:700;line-height:1.2}
+p{margin:.8rem 0 0;text-wrap:pretty}
+.lead{margin-top:1.6rem;font-size:1.25em;line-height:1.4}
+b,strong{font-weight:700}
+.box{margin-top:1.4rem;padding:1.3rem 1.5rem 1.5rem;background:#f4f4f4;border:.2rem solid #000;border-radius:1.6rem}
+.box>:first-child{margin-top:0}
+.name{font-size:clamp(3rem,2rem + 6vw,5.5rem);font-weight:700;line-height:1}
+.abc{margin-top:.9rem;font-size:1.15em;font-weight:600;letter-spacing:.07em;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+.abc i{font-style:normal;padding:.05em .3em;border-radius:.5em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.abc i:nth-child(2){background:#000;color:#e6e6e6}
+.abc i:nth-child(1),.abc i:nth-child(3){background:#d2d2d2}
+.pair{display:grid;gap:1rem;margin-top:1.4rem}
+.pair .box{margin:0}
+.tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;font-weight:700;font-size:1.15em}
+.tag span{font-size:.8em;font-weight:600;padding:.1em .7em;border-radius:9em;border:.16rem solid #000}
+.ok span{background:#000;color:#f4f4f4}
+.row{display:grid;grid-template-columns:7.5em repeat(6,1fr);gap:.35rem;align-items:center;margin-top:.55rem}
+.row>b{font-weight:500;font-size:.85em;line-height:1.2}
+.row>span{padding:.3em 0;text-align:center;font-weight:600;background:#e2e2e2;border-radius:.7em}
+.row>.x{background:#000;color:#f4f4f4}
+ul{margin:.8rem 0 0;padding-left:1.3em}
+li{margin-top:.3rem}
+li::marker{font-weight:700}
+code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{padding:.1em .35em;background:#d6d6d6;border-radius:.45em;white-space:nowrap}
+pre{margin:1.4rem 0 0;padding:1.2rem 1.4rem;background:#000;color:#f0f0f0;border-radius:1.6rem;overflow-x:auto}
+pre code{font-size:.78em;font-weight:500}
+table{margin-top:1.4rem;width:100%;border-collapse:collapse;font-weight:600}
+td,th{padding:.55rem .4rem;text-align:left;border-bottom:.16rem solid #000}
+th{font-weight:700}
+tr:last-child td{border:0}
+@media(max-width:34rem){
+.row{grid-template-columns:repeat(6,1fr)}
+.row>b{grid-column:1/-1;margin-top:.3rem}
+}
+</style>
+<main>
+<h1>Giving <span class=nb>0-9A-Za-z</span> mode base&nbsp;62 a name</h1>
+<p class=lead>Making <b>b62s</b> to mean <b>base62sortable</b> so now we can finally refer to this version of base 62 with a given name.</p>
+
+<div class=box>
+<div class=name>b62s</div>
+<div class=abc><i>0123456789</i><i>ABCDEFGHIJKLMNOPQRSTUVWXYZ</i><i>abcdefghijklmnopqrstuvwxyz</i></div>
+<p>Digits, then uppercase, then lowercase. Padded on the left with <code>0</code> to a fixed width.</p>
+</div>
+
+<h2>Why <span class=nb>0-9A-Za-z</span> is the superior base&nbsp;62</h2>
+
+<h3>It sorts as text the same way it sorts as numbers</h3>
+<p>A computer stores <code>0-9</code> as bytes 48 to 57, <code>A-Z</code> as 65 to 90 and <code>a-z</code> as 97 to 122. b62s uses the characters in exactly that order, so a bigger digit is always a bigger byte. Compare two b62s values as plain text and you get the same answer as comparing the numbers.</p>
+<p>The other common order, <code>0-9a-zA-Z</code>, puts lowercase first. Its digit for 10 is a bigger byte than its digit for 61, so sorting scrambles it.</p>
+
+<div class=pair>
+<div class=box>
+<div class="tag ok">0-9A-Za-z <span>still in order</span></div>
+<div class=row><b>the numbers</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
+<div class=row><b>written</b><span>09</span><span>0A</span><span>0Z</span><span>0a</span><span>0z</span><span>10</span></div>
+<div class=row><b>sorted as text</b><span>09</span><span>0A</span><span>0Z</span><span>0a</span><span>0z</span><span>10</span></div>
+<div class=row><b>which means</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
+</div>
+<div class=box>
+<div class=tag>0-9a-zA-Z <span>out of order</span></div>
+<div class=row><b>the numbers</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
+<div class=row><b>written</b><span>09</span><span>0a</span><span>0z</span><span>0A</span><span>0Z</span><span>10</span></div>
+<div class=row><b>sorted as text</b><span>09</span><span class=x>0A</span><span class=x>0Z</span><span class=x>0a</span><span class=x>0z</span><span>10</span></div>
+<div class=row><b>which means</b><span>9</span><span class=x>36</span><span class=x>61</span><span class=x>10</span><span class=x>35</span><span>62</span></div>
+</div>
+</div>
+
+<h3>So everything that sorts by bytes sorts it for free</h3>
+<p>Put a b62s timestamp at the front of a filename or a key and it lists oldest to newest, with no index and no sort function.</p>
+<ul>
+<li>Git, and file lists on GitHub</li>
+<li>Object storage keys, like S3</li>
+<li>Database indexes with a binary collation</li>
+<li><code>sort</code> in the C locale</li>
+<li>Plain string comparison in JavaScript, Python, Go, Rust and C</li>
+</ul>
+
+<h3>It is short</h3>
+<p>The same moment in Unix seconds:</p>
+<table>
+<tr><th>Written as<th><th>Characters</tr>
+<tr><td>Decimal<td><code>1772069522</code><td>10</tr>
+<tr><td>Base 36<td><code>tb1lle</code><td>6, until 2038</tr>
+<tr><td>b62s<td><code>1vvQEU</code><td>6, until 3769</tr>
+</table>
+
+<h3>It is only letters and digits</h3>
+<p>Base 64 needs two more symbols, and whichever pair it picks (<code>+ /</code> or <code>- _</code>) causes trouble somewhere. b62s goes into a URL or a filename with no escaping, and a double-click selects all of it.</p>
+
+<h3>It was already here, it just had no name</h3>
+<p>KSUID and GMP use this order. But both orders get called "base62", so the word alone never tells you which one you got. <b>b62s</b> does.</p>
+
+<h2>The two rules</h2>
+<ul>
+<li><b>Same width.</b> Pad with <code>0</code> on the left. Unpadded, <code>Z</code> (35) sorts after <code>10</code> (62).</li>
+<li><b>Compare by bytes.</b> Anything that ignores case, like some file managers and case-insensitive database collations, will not keep the order.</li>
+</ul>
+
+<h2>In code</h2>
+<pre><code>const A = '0123456789' +
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
+  'abcdefghijklmnopqrstuvwxyz'
+const b62s = (n, width) => {
+  let s = ''
+  do s = A[n % 62] + s
+  while (n = Math.floor(n / 62))
+  return s.padStart(width, '0')
+}
+
+b62s(1772069522, 6) // '1vvQEU'</code></pre>
+</main>
+<script data-goatcounter="https://b62s.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
