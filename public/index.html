@@ -41,8 +41,6 @@ li{margin-top:.3rem}
 li::marker{font-weight:700}
 code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 p code,li code{padding:.1em .35em;background:#d6d6d6;border-radius:.45em;white-space:nowrap}
-pre{margin:1.4rem 0 0;padding:1.2rem 1.4rem;background:#000;color:#f0f0f0;border-radius:1.6rem;overflow-x:auto}
-pre code{font-size:.78em;font-weight:500}
 table{margin-top:1.4rem;width:100%;border-collapse:collapse;font-weight:600}
 td,th{padding:.55rem .4rem;text-align:left;border-bottom:.16rem solid #000}
 th{font-weight:700}
@@ -111,22 +109,6 @@ a{color:inherit;text-decoration-thickness:.12em;text-underline-offset:.2em}
 
 <h3>It was already here, it just had no name</h3>
 <p>KSUID and GMP use this order. But both orders get called "base62", so the word alone never tells you which one you got. <b>b62s</b> does.</p>
-
-<h2>The one catch</h2>
-<p>It has to be compared by bytes. Anything that ignores case, like some file managers and case-insensitive database collations, will not keep the order.</p>
-
-<h2>In code</h2>
-<pre><code>const A = '0123456789' +
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
-  'abcdefghijklmnopqrstuvwxyz'
-const b62s = n => {
-  let s = ''
-  do s = A[n % 62] + s
-  while (n = Math.floor(n / 62))
-  return s
-}
-
-b62s(1772069522) // '1vvQEU'</code></pre>
 <footer><a href=https://github.com/evicted-page/b62s.evicted.page>Source on GitHub</a></footer>
 </main>
 <script data-goatcounter="https://b62s.goatcounter.com/count"
