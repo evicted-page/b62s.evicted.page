@@ -59,29 +59,29 @@ tr:last-child td{border:0}
 <div class=box>
 <div class=name>b62s</div>
 <div class=abc><i>0123456789</i><i>ABCDEFGHIJKLMNOPQRSTUVWXYZ</i><i>abcdefghijklmnopqrstuvwxyz</i></div>
-<p>Digits, then uppercase, then lowercase. Padded on the left with <code>0</code> to a fixed width.</p>
+<p>Digits, then uppercase, then lowercase.</p>
 </div>
 
 <h2>Why <span class=nb>0-9A-Za-z</span> is the superior base&nbsp;62</h2>
 
 <h3>It sorts as text the same way it sorts as numbers</h3>
-<p>A computer stores <code>0-9</code> as bytes 48 to 57, <code>A-Z</code> as 65 to 90 and <code>a-z</code> as 97 to 122. b62s uses the characters in exactly that order, so a bigger digit is always a bigger byte. Compare two b62s values as plain text and you get the same answer as comparing the numbers.</p>
+<p>A computer stores <code>0-9</code> as bytes 48 to 57, <code>A-Z</code> as 65 to 90 and <code>a-z</code> as 97 to 122. b62s uses the characters in exactly that order, so a bigger digit is always a bigger byte. Compare two b62s values of the same length as plain text and you get the same answer as comparing the numbers.</p>
 <p>The other common order, <code>0-9a-zA-Z</code>, puts lowercase first. Its digit for 10 is a bigger byte than its digit for 61, so sorting scrambles it.</p>
 
 <div class=pair>
 <div class=box>
 <div class="tag ok">0-9A-Za-z <span>still in order</span></div>
-<div class=row><b>the numbers</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
-<div class=row><b>written</b><span>09</span><span>0A</span><span>0Z</span><span>0a</span><span>0z</span><span>10</span></div>
-<div class=row><b>sorted as text</b><span>09</span><span>0A</span><span>0Z</span><span>0a</span><span>0z</span><span>10</span></div>
-<div class=row><b>which means</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
+<div class=row><b>the numbers</b><span>0</span><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span></div>
+<div class=row><b>written</b><span>0</span><span>9</span><span>A</span><span>Z</span><span>a</span><span>z</span></div>
+<div class=row><b>sorted as text</b><span>0</span><span>9</span><span>A</span><span>Z</span><span>a</span><span>z</span></div>
+<div class=row><b>which means</b><span>0</span><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span></div>
 </div>
 <div class=box>
 <div class=tag>0-9a-zA-Z <span>out of order</span></div>
-<div class=row><b>the numbers</b><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span><span>62</span></div>
-<div class=row><b>written</b><span>09</span><span>0a</span><span>0z</span><span>0A</span><span>0Z</span><span>10</span></div>
-<div class=row><b>sorted as text</b><span>09</span><span class=x>0A</span><span class=x>0Z</span><span class=x>0a</span><span class=x>0z</span><span>10</span></div>
-<div class=row><b>which means</b><span>9</span><span class=x>36</span><span class=x>61</span><span class=x>10</span><span class=x>35</span><span>62</span></div>
+<div class=row><b>the numbers</b><span>0</span><span>9</span><span>10</span><span>35</span><span>36</span><span>61</span></div>
+<div class=row><b>written</b><span>0</span><span>9</span><span>a</span><span>z</span><span>A</span><span>Z</span></div>
+<div class=row><b>sorted as text</b><span>0</span><span>9</span><span class=x>A</span><span class=x>Z</span><span class=x>a</span><span class=x>z</span></div>
+<div class=row><b>which means</b><span>0</span><span>9</span><span class=x>36</span><span class=x>61</span><span class=x>10</span><span class=x>35</span></div>
 </div>
 </div>
 
@@ -110,24 +110,21 @@ tr:last-child td{border:0}
 <h3>It was already here, it just had no name</h3>
 <p>KSUID and GMP use this order. But both orders get called "base62", so the word alone never tells you which one you got. <b>b62s</b> does.</p>
 
-<h2>The two rules</h2>
-<ul>
-<li><b>Same width.</b> Pad with <code>0</code> on the left. Unpadded, <code>Z</code> (35) sorts after <code>10</code> (62).</li>
-<li><b>Compare by bytes.</b> Anything that ignores case, like some file managers and case-insensitive database collations, will not keep the order.</li>
-</ul>
+<h2>The one catch</h2>
+<p>It has to be compared by bytes. Anything that ignores case, like some file managers and case-insensitive database collations, will not keep the order.</p>
 
 <h2>In code</h2>
 <pre><code>const A = '0123456789' +
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
   'abcdefghijklmnopqrstuvwxyz'
-const b62s = (n, width) => {
+const b62s = n => {
   let s = ''
   do s = A[n % 62] + s
   while (n = Math.floor(n / 62))
-  return s.padStart(width, '0')
+  return s
 }
 
-b62s(1772069522, 6) // '1vvQEU'</code></pre>
+b62s(1772069522) // '1vvQEU'</code></pre>
 </main>
 <script data-goatcounter="https://b62s.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
