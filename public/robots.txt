@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://b62s.evicted.page/sitemap.xml

@@ -10,6 +10,8 @@ One page that names base 62 with the alphabet `0-9A-Za-z`: **b62s**, for base62s
 | `public/fredoka.woff2` | Fredoka variable font (weights 300 to 700), served from here so no font host is contacted |
 | `public/monostain.woff2` | Monostain Bold, for the code text |
 | `public/_headers` | response headers for Cloudflare Pages |
+| `public/robots.txt`, `public/sitemap.xml` | let every crawler in and list the one page |
+| `public/404.html` | unknown paths answer 404; without it Cloudflare Pages serves the page for every path |
 | `docs/fredoka-OFL.txt`, `docs/monostain-OFL.txt` | the fonts' licenses |
 
 ## Deploy
