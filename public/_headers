@@ -4,3 +4,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
 /fredoka.woff2
   Cache-Control: public, max-age=31536000, immutable
+/monostain.woff2
+  Cache-Control: public, max-age=31536000, immutable

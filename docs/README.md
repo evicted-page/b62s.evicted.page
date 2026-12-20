@@ -8,8 +8,9 @@ One page that names base 62 with the alphabet `0-9A-Za-z`: **b62s**, for base62s
 |---|---|
 | `public/index.html` | the page, styles inline |
 | `public/fredoka.woff2` | Fredoka variable font (weights 300 to 700), served from here so no font host is contacted |
+| `public/monostain.woff2` | Monostain Bold, for the code text |
 | `public/_headers` | response headers for Cloudflare Pages |
-| `docs/fredoka-OFL.txt` | the font's license |
+| `docs/fredoka-OFL.txt`, `docs/monostain-OFL.txt` | the fonts' licenses |
 
 ## Deploy
 
