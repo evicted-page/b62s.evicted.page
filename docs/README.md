@@ -18,4 +18,4 @@ One page that names base 62 with the alphabet `0-9A-Za-z`: **b62s**, for base62s
 
 Cloudflare Pages project `b62s-evicted-page`, connected to this repository. No build command, output directory `public`. Every push to `main` deploys.
 
-Visits are counted by GoatCounter (`b62s.goatcounter.com`).
+Visits are counted by GoatCounter (`b62s.goatcounter.com`) and by c at `c.b62s.evicted.page`, which also counts readers whose adblocker stops GoatCounter.
